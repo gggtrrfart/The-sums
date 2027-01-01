@@ -16,6 +16,7 @@ struct character {
     int friendliness;
     int rizz;
     int attraction;
+    int adress;
     bool talking_player;
 };
 
@@ -36,6 +37,7 @@ void initialize_characters() {
     player.friendliness = 0;
     player.rizz = 1;
     player.attraction = 0;
+    player.adress = 0;
     player.talking_player = false;
 
     strcpy(bob.first_name, "Bob");
@@ -47,6 +49,7 @@ void initialize_characters() {
     bob.friendliness = 0;
     bob.rizz = 0;
     bob.attraction = 0;
+    bob.adress = 2027;
     bob.talking_player = false;
 
     strcpy(sally.first_name, "Sally");
@@ -58,6 +61,7 @@ void initialize_characters() {
     sally.friendliness = 0;
     sally.rizz = 0;
     sally.attraction = 0;
+    sally.adress = 7202;
     sally.talking_player = false;
 }
 
@@ -73,6 +77,7 @@ void save() {
     fprintf(player_data, "%d\n", player.friendliness);
     fprintf(player_data, "%d\n", player.rizz);
     fprintf(player_data, "%d\n", player.attraction);
+    fprintf(player_data, "%d\n", player.adress);
     fprintf(player_data, "%d\n", player.talking_player);
 
     fprintf(player_data, "%s\n", bob.first_name);
@@ -84,6 +89,7 @@ void save() {
     fprintf(player_data, "%d\n", bob.friendliness);
     fprintf(player_data, "%d\n", bob.rizz);
     fprintf(player_data, "%d\n", bob.attraction);
+    fprintf(player_data, "%d\n", bob.adress);
     fprintf(player_data, "%d\n", bob.talking_player);
 
     fprintf(player_data, "%s\n", sally.first_name);
@@ -95,6 +101,7 @@ void save() {
     fprintf(player_data, "%d\n", sally.friendliness);
     fprintf(player_data, "%d\n", sally.rizz);
     fprintf(player_data, "%d\n", sally.attraction);
+    fprintf(player_data, "%d\n", sally.adress);
     fprintf(player_data, "%d\n", sally.talking_player);
 
     fprintf(player_data, "%d\n", day);
@@ -114,6 +121,7 @@ void load() {
     fscanf(player_data, "%d\n", &player.friendliness);
     fscanf(player_data, "%d\n", &player.rizz);
     fscanf(player_data, "%d\n", &player.attraction);
+    fscanf(player_data, "%d\n", &player.adress);
     fscanf(player_data, "%d\n", &player.talking_player);
 
     fscanf(player_data, "%19s\n", &bob.first_name);
@@ -125,6 +133,7 @@ void load() {
     fscanf(player_data, "%d\n", &bob.friendliness);
     fscanf(player_data, "%d\n", &bob.rizz);
     fscanf(player_data, "%d\n", &bob.attraction);
+    fscanf(player_data, "%d\n", &bob.adress);
     fscanf(player_data, "%d\n", &bob.talking_player);
 
     fscanf(player_data, "%19s\n", &sally.first_name);
@@ -136,6 +145,7 @@ void load() {
     fscanf(player_data, "%d\n", &sally.friendliness);
     fscanf(player_data, "%d\n", &sally.rizz);
     fscanf(player_data, "%d\n", &sally.attraction);
+    fscanf(player_data, "%d\n", &sally.adress);
     fscanf(player_data, "%d\n", &sally.talking_player);
 
     fscanf(player_data, "%d\n", &day);
@@ -289,62 +299,71 @@ void convo_sect_sally() {
     }
 }
 
+void bob_greet() {
+    if (bob.friendliness > 5 && bob.attraction > 5 && bob.fear > 5) {
+        printf("Bob: I am so confused right now.\n");
+    } else if (bob.attraction > 0 && bob.fear > 0) {
+        printf("Bob: Please dont punch me... Its not like I want you to or anything...\n");
+    } else if (bob.attraction > 0 && bob.fear <= 0) {
+        printf("Bob: H-hi %s-chan\n", player.last_name);
+    } else if (bob.fear >= 10) {
+        printf("Bob: AAAAAAUGHHHH!\n");
+    } else if (bob.fear > 5 && bob.fear < 10) {
+        printf("Bob: Please don't hurt me!\n");
+    } else if (bob.fear > 0 && bob.fear < 5) {
+        printf("Bob: Uh, yes, hi.\n");
+    } else if (bob.intimidation >= 1 && bob.fear < 0) {
+        printf("Bob: Sup, pipsqueak?\n");
+    } else if (bob.intimidation >= 1 && bob.fear == 0) {
+        printf("Bob: Sup?\n");
+    } else if (bob.friendliness >= 0 && bob.fear == 0) {
+        printf("Bob: Howdy!\n");
+    } else if (bob.friendliness < 0 && bob.friendliness >= -5) {
+        printf("Bob: Hi.\n");
+    } else if (bob.friendliness <= -6 && bob.friendliness >= -10) {
+        printf("Bob: Just go away \n");
+    } else {
+        printf("Bob: Hi.\n");
+    };
+    convo_sect_bob();
+}
+
+void sally_greet() {
+    if (sally.friendliness > 5 && sally.attraction > 5 && sally.fear > 5) {
+        printf("Sally: I am so confused right now.\n");
+    } else if (sally.attraction > 0 && sally.fear > 0) {
+        printf("Sally: Please don't make me kiss your fist...\n");
+    } else if (sally.attraction > 0 && sally.fear <= 0) {
+        printf("Sally: Oh uh, h-hi, %s\n", player.last_name);
+    } else if (sally.fear >= 10) {
+        printf("Sally: I WANT MY LAWYER!\n");
+    } else if (sally.fear > 5 && sally.fear < 10) {
+        printf("Sally: I have pepper spray!\n");
+    } else if (sally.fear > 0 && sally.fear < 5) {
+        printf("Sally: What do you want?\n");
+    } else if (sally.intimidation >= 1 && sally.fear < 0) {
+        printf("Sally: I feel like beating someone up.\n");
+    } else if (sally.intimidation >= 1 && sally.fear == 0) {
+        printf("Sally: What?\n");
+    } else if (sally.friendliness >= 0 && sally.fear == 0) {
+        printf("Sally: Hello!\n");
+    } else if (sally.friendliness < 0 && sally.friendliness >= -5) {
+        printf("Sally: Hmm?\n");
+    } else if (sally.friendliness <= -6 && sally.friendliness >= -10) {
+        printf("Sally: I want a restraining order. \n");
+    } else {
+        printf("Sally: Hello.\n");
+    };
+}
+
 void initialize_convo() {
     int rand_convo = rand() % 3;
 
     if (rand_convo == 1) {
-        if (bob.friendliness > 5 && bob.attraction > 5 && bob.fear > 5) {
-            printf("Bob: I am so confused right now.\n");
-        } else if (bob.attraction > 0 && bob.fear > 0) {
-            printf("Bob: Please dont punch me... Its not like I want you to or anything...\n");
-        } else if (bob.attraction > 0 && bob.fear <= 0) {
-            printf("Bob: H-hi %s-chan\n", player.last_name);
-        } else if (bob.fear >= 10) {
-            printf("Bob: AAAAAAUGHHHH!\n");
-        } else if (bob.fear > 5 && bob.fear < 10) {
-            printf("Bob: Please don't hurt me!\n");
-        } else if (bob.fear > 0 && bob.fear < 5) {
-            printf("Bob: Uh, yes, hi.\n");
-        } else if (bob.intimidation >= 1 && bob.fear < 0) {
-            printf("Bob: Sup, pipsqueak?\n");
-        } else if (bob.intimidation >= 1 && bob.fear == 0) {
-            printf("Bob: Sup?\n");
-        } else if (bob.friendliness >= 0 && bob.fear == 0) {
-            printf("Bob: Howdy!\n");
-        } else if (bob.friendliness < 0 && bob.friendliness >= -5) {
-            printf("Bob: Hi.\n");
-        } else if (bob.friendliness <= -6 && bob.friendliness >= -10) {
-            printf("Bob: Just go away \n");
-        } else {
-            printf("Bob: Hi.\n");
-        };
+        bob_greet();
         convo_sect_bob();
     } else if (rand_convo == 2) {
-        if (sally.friendliness > 5 && sally.attraction > 5 && sally.fear > 5) {
-            printf("Sally: I am so confused right now.\n");
-        } else if (sally.attraction > 0 && sally.fear > 0) {
-            printf("Sally: Please don't make me kiss your fist...\n");
-        } else if (sally.attraction > 0 && sally.fear <= 0) {
-            printf("Sally: Oh uh, h-hi, %s\n", player.last_name);
-        } else if (sally.fear >= 10) {
-            printf("Sally: I WANT MY LAWYER!\n");
-        } else if (sally.fear > 5 && sally.fear < 10) {
-            printf("Sally: I have pepper spray!\n");
-        } else if (sally.fear > 0 && sally.fear < 5) {
-            printf("Sally: What do you want?\n");
-        } else if (sally.intimidation >= 1 && sally.fear < 0) {
-            printf("Sally: I feel like beating someone up.\n");
-        } else if (sally.intimidation >= 1 && sally.fear == 0) {
-            printf("Sally: What?\n");
-        } else if (sally.friendliness >= 0 && sally.fear == 0) {
-            printf("Sally: Hello!\n");
-        } else if (sally.friendliness < 0 && sally.friendliness >= -5) {
-            printf("Sally: Hmm?\n");
-        } else if (sally.friendliness <= -6 && sally.friendliness >= -10) {
-            printf("Sally: I want a restraining order. \n");
-        } else {
-            printf("Sally: Hello.\n");
-        };
+        sally_greet();
         convo_sect_sally();
     } else {
         printf("You couldnt find anyone to talk to.\n");
@@ -411,6 +430,7 @@ int main() {
 
         printf("So your name is, %s %s.\n", player.first_name, player.last_name);
         printf("And you live on %dst.\n", rand_street);
+        player.adress = rand_street;
 
         Sleep(2000);
         system("cls");
@@ -424,6 +444,8 @@ int main() {
         printf("What do you do?\n");
         printf("[Socialize][Ignore][Save]\n");
         printf("(1, 2, 3)\n");
+        printf("Locations: [7202st (Sally)][2027st (Bob)]\n");
+        printf("(4, 5)\n");
         scanf("%d", &choice);
 
         if (choice == 1) {
@@ -433,10 +455,26 @@ int main() {
         } else if (choice == 3) {
             printf("Do not close this program...");
             save();
+        } else if (choice == 4) {
+            printf("Walking to Sally's house...");
+            Sleep(5000);
+            system("cls");
+            sally_greet();
+            convo_sect_sally();
+            printf("Walking home...");
+            Sleep(5000);
+        } else if (choice == 5) {
+            printf("Walking to Bob's house...");
+            Sleep(5000);
+            system("cls");
+            bob_greet();
+            convo_sect_bob();
+            printf("Walking home...");
+            Sleep(5000);
         };
         day++;
         Sleep(3000);
         system("cls");
     };
     return 0;
-};
+}
