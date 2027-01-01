@@ -165,8 +165,6 @@ void pick_up_line() {
     } else if (rand_line == 8) {
         printf("%s: I must be a snowflake because ive fallen for you.\n", player.first_name);
     };
-
-    printf("SAVE COMPLETE\n");
 }
 
 void convo_sect_bob() {
